@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Estudos - Edital Completo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[#181a1b] text-gray-200 font-sans p-4 md:p-6 min-h-screen space-y-8">
+
+  <!-- ==================== DASHBOARD PRINCIPAL ==================== -->
+  <main class="max-w-7xl mx-auto space-y-6">
+    
+    <!-- CARDS DE ESTATÍSTICAS / PROGRESSO GERAL -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-[#212425] border border-gray-800 rounded-lg p-4 shadow-md flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wider">Progresso Geral</p>
+          <h3 id="overall-percent" class="text-2xl font-bold text-emerald-400 mt-1">0%</h3>
+          <p id="overall-count" class="text-xs text-gray-500 mt-0.5">0 de 0 concluídos</p>
+        </div>
+        <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+          <i data-lucide="trophy" class="w-6 h-6 text-emerald-400"></i>
+        </div>
+      </div>
+
+      <div class="bg-[#212425] border border-gray-800 rounded-lg p-4 shadow-md flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wider">Teoria Estudada</p>
+          <h3 id="theory-percent" class="text-2xl font-bold text-teal-400 mt-1">0%</h3>
+          <p id="theory-count" class="text-xs text-gray-500 mt-0.5">0 de 0 tópicos</p>
+        </div>
+        <div class="p-3 bg-teal-500/10 border border-teal-500/20 rounded-full">
+          <i data-lucide="book-open-check" class="w-6 h-6 text-teal-400"></i>
+        </div>
+      </div>
+
+      <div class="bg-[#212425] border border-gray-800 rounded-lg p-4 shadow-md flex items-center justify-between">
+        <div>
+          <p class="text-xs text-gray-400 font-medium uppercase tracking-wider">Exercícios Feitos</p>
+          <h3 id="exercises-percent" class="text-2xl font-bold text-amber-400 mt-1">0%</h3>
+          <p id="exercises-count" class="text-xs text-gray-500 mt-0.5">0 de 0 tópicos</p>
+        </div>
+        <div class="p-3 bg-amber-500/10 border border-amber-500/20 rounded-full">
+          <i data-lucide="dumbbell" class="w-6 h-6 text-amber-400"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIGURAÇÃO DE INTERVALOS DE REVISÃO -->
+    <div class="bg-[#212425] border border-gray-800 rounded-lg p-4 shadow-md space-y-2">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4 text-teal-400"></i> Ciclos de Revisão Ativos (Dias)
+        </h3>
+        <span class="text-xs text-gray-400">Selecione os prazos automáticos desejados</span>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs" id="interval-selectors">
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="1" checked class="accent-emerald-500 rev-interval-cb"> 1 dia
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="7" checked class="accent-emerald-500 rev-interval-cb"> 7 dias
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="10" class="accent-emerald-500 rev-interval-cb"> 10 dias
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="15" checked class="accent-emerald-500 rev-interval-cb"> 15 dias
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="20" class="accent-emerald-500 rev-interval-cb"> 20 dias
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="30" checked class="accent-emerald-500 rev-interval-cb"> 30 dias
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="45" class="accent-emerald-500 rev-interval-cb"> 45 dias
+        </label>
+        <label class="bg-[#1c1e1f] border border-gray-700 px-3 py-1.5 rounded cursor-pointer flex items-center gap-2 hover:bg-gray-800">
+          <input type="checkbox" value="60" class="accent-emerald-500 rev-interval-cb"> 60 dias
+        </label>
+      </div>
+    </div>
+
+    <!-- Seção Superior: Estudos Automáticos do Dia + Revisões -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Card Estudos do Dia (GERADO AUTOMATICAMENTE VIA CALENDÁRIO) -->
+      <div class="bg-[#212425] border border-gray-800 rounded-lg p-5 shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4 pb-2 border-b border-gray-800">
+            <div>
+              <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-emerald-500"></i> Estudos do Dia
+              </h2>
+              <p class="text-xs text-gray-400">Gerado automaticamente pelo calendário de progresso.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="date" id="dailyStudyDate" class="bg-[#1c1e1f] border border-gray-700 text-xs rounded p-1.5 text-gray-200">
+            </div>
+          </div>
+
+          <div id="auto-study-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+            <!-- Gerado via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Revisões do Dia (DINÂMICO) -->
+      <div class="bg-[#212425] border border-gray-800 rounded-lg p-5 shadow-lg flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4 pb-2 border-b border-gray-800">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-5 h-5 text-teal-400"></i> Revisões Programadas
+            </h2>
+            <p class="text-xs text-gray-400">Filtro do dia selecionado</p>
+          </div>
+          
+          <div id="today-revisions-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <button onclick="openRevisionModal()" class="w-full bg-[#2c3f42] hover:bg-[#354c50] text-teal-200 font-bold py-2.5 rounded-lg text-sm transition uppercase tracking-wider mt-4">
+          Visualizar Quadro Geral de Revisões
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== EDITAL VERTICALIZADO COMPLETO ==================== -->
+  <section class="max-w-7xl mx-auto bg-[#212425] border border-gray-800 rounded-lg p-5 shadow-lg space-y-4">
+    
+    <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+      <div>
+        <h2 class="text-xl font-bold text-white">Edital Verticalizado</h2>
+        <p class="text-xs text-gray-400">Recursos de estudo e acompanhamento detalhado</p>
+      </div>
+    </div>
+
+    <!-- Lista de Disciplinas -->
+    <div class="space-y-4">
+
+      <!-- 1. LÍNGUA PORTUGUESA -->
+      <details open data-subject="lp" class="bg-[#1c1e1f] border border-gray-800 rounded-lg overflow-hidden group">
+        <summary class="bg-[#282b2d] p-3 font-bold text-emerald-400 cursor-pointer flex justify-between items-center hover:bg-[#303437]">
+          <span class="flex items-center gap-2">
+            <i data-lucide="book" class="w-4 h-4"></i> LÍNGUA PORTUGUESA
+          </span>
+          <div class="flex items-center gap-3">
+            <div class="w-28 sm:w-36 bg-gray-800 h-2 rounded-full overflow-hidden">
+              <div class="progress-bar bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+            <span class="progress-text text-xs text-gray-400 font-normal w-10 text-right">0%</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 group-open:rotate-180 transition-transform"></i>
+          </div>
+        </summary>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-[#141516] text-gray-400 uppercase tracking-wider border-b border-gray-800 text-[11px]">
+                <th class="p-3">Assunto</th>
+                <th class="p-2 text-center">Teoria</th>
+                <th class="p-2 text-center">PDF</th>
+                <th class="p-2 text-center">Vídeo</th>
+                <th class="p-2 text-center">Flashcards</th>
+                <th class="p-2 text-center">Questões</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/60">
+              <tr><td class="p-3 subject-title">Compreensão, interpretação e inferências de textos.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-1-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-1-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-1-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-1-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-1-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Tipologia e Gêneros textuais.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-2-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-2-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-2-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-2-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-2-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Variação Linguística.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-3-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-3-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-3-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-3-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-3-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">O processo de comunicação e as funções da linguagem.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-4-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-4-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-4-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-4-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-4-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Relações semântico-lexicais (metáfora, metonímia, antonímia, sinonímia, hiperonímia, hiponímia, reiteração, comparação, redundância, etc).</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-5-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-5-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-5-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-5-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-5-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Norma ortográfica.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-6-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-6-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-6-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-6-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-6-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Morfossintaxe das classes de palavras (substantivo, adjetivo, artigo, pronome, advérbio, preposição, conjunção, interjeição, numeral e empregos).</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-7-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-7-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-7-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-7-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-7-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Verbo (flexões, conjugação e emprego).</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-8-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-8-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-8-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-8-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-8-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Concordância verbal e nominal.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-9-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-9-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-9-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-9-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-9-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Regência nominal e verbal.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-10-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-10-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-10-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-10-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-10-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Coesão e Coerência textuais.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-11-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-11-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-11-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-11-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-11-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Sintaxe: relações sintático-semânticas (período simples e composto por coordenação e subordinação).</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-12-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-12-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-12-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-12-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-12-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Pontuação.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-13-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-13-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-13-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-13-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-13-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Funções do “que” e do “se”.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-14-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-14-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-14-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-14-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-14-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Fonética e Fonologia (som, fonema, encontros vocálicos, consonantais e dígrafos).</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-15-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-15-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-15-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-15-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-15-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Formação de palavras e Uso da Crase.</td><td class="p-2 text-center"><input type="checkbox" data-id="lp-16-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-16-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-16-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-16-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="lp-16-ex" class="accent-emerald-500"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- 2. RACIOCÍNIO LÓGICO E MATEMÁTICO -->
+      <details data-subject="rlm" class="bg-[#1c1e1f] border border-gray-800 rounded-lg overflow-hidden group">
+        <summary class="bg-[#282b2d] p-3 font-bold text-emerald-400 cursor-pointer flex justify-between items-center hover:bg-[#303437]">
+          <span class="flex items-center gap-2">
+            <i data-lucide="calculator" class="w-4 h-4"></i> RACIOCÍNIO LÓGICO E MATEMÁTICO
+          </span>
+          <div class="flex items-center gap-3">
+            <div class="w-28 sm:w-36 bg-gray-800 h-2 rounded-full overflow-hidden">
+              <div class="progress-bar bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+            <span class="progress-text text-xs text-gray-400 font-normal w-10 text-right">0%</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 group-open:rotate-180 transition-transform"></i>
+          </div>
+        </summary>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-[#141516] text-gray-400 uppercase tracking-wider border-b border-gray-800 text-[11px]">
+                <th class="p-3">Assunto</th>
+                <th class="p-2 text-center">Teoria</th>
+                <th class="p-2 text-center">PDF</th>
+                <th class="p-2 text-center">Vídeo</th>
+                <th class="p-2 text-center">Flashcards</th>
+                <th class="p-2 text-center">Questões</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/60">
+              <tr><td class="p-3 subject-title">Proposições Lógicas: Simples, compostas, conectivos (e, ou, não) e veracidade.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-1-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-1-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-1-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-1-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-1-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Tabelas Verdade e conectivos lógicos.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-2-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-2-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-2-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-2-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-2-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Argumentação Lógica: Argumentos válidos, inválidos e falácias lógicas.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-3-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-3-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-3-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-3-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-3-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Sequências Lógicas: Padrões numéricos, alfabéticos ou de figuras.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-4-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-4-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-4-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-4-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-4-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Diagramas Lógicos: Diagramas de Venn e teoria de conjuntos.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-5-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-5-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-5-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-5-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-5-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Raciocínio Dedutivo e Indutivo.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-6-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-6-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-6-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-6-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-6-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Aritmética: Operações, propriedades, frações, decimais, porcentagens, razões e proporções.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-7-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-7-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-7-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-7-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-7-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Álgebra: Equações, inequações, expressões, fatoração e sistemas lineares.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-8-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-8-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-8-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-8-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-8-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Geometria: Conceitos básicos, ângulos, perímetros, áreas e volumes.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-9-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-9-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-9-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-9-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-9-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Trigonometria: Seno, cosseno, tangente e resolução de triângulos.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-10-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-10-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-10-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-10-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-10-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Probabilidade e Estatística: Média, mediana, moda, desvio padrão e gráficos.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-11-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-11-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-11-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-11-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-11-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Matemática Financeira: Juros simples/compostos, descontos e financiamentos.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-12-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-12-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-12-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-12-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-12-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Raciocínio Matemático aplicado.</td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-13-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-13-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-13-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-13-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="rlm-13-ex" class="accent-emerald-500"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- 3. GEOGRAFIA GERAL, BRASIL E DO ESPÍRITO SANTO -->
+      <details data-subject="geo" class="bg-[#1c1e1f] border border-gray-800 rounded-lg overflow-hidden group">
+        <summary class="bg-[#282b2d] p-3 font-bold text-emerald-400 cursor-pointer flex justify-between items-center hover:bg-[#303437]">
+          <span class="flex items-center gap-2">
+            <i data-lucide="globe" class="w-4 h-4"></i> GEOGRAFIA GERAL, BRASIL E DO ESPÍRITO SANTO
+          </span>
+          <div class="flex items-center gap-3">
+            <div class="w-28 sm:w-36 bg-gray-800 h-2 rounded-full overflow-hidden">
+              <div class="progress-bar bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+            <span class="progress-text text-xs text-gray-400 font-normal w-10 text-right">0%</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 group-open:rotate-180 transition-transform"></i>
+          </div>
+        </summary>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-[#141516] text-gray-400 uppercase tracking-wider border-b border-gray-800 text-[11px]">
+                <th class="p-3">Assunto</th>
+                <th class="p-2 text-center">Teoria</th>
+                <th class="p-2 text-center">PDF</th>
+                <th class="p-2 text-center">Vídeo</th>
+                <th class="p-2 text-center">Flashcards</th>
+                <th class="p-2 text-center">Questões</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/60">
+              <tr><td class="p-3 subject-title">Geografia Geral: Movimentos da Terra, paisagens, litosfera, relevo, solos e biomas mundiais.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-1-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-1-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-1-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-1-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-1-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Geografia do Brasil: Regiões, divisão política, clima, biomas, relevo, hidrografia e economia.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-2-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-2-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-2-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-2-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-2-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Problemas Ambientais, Conservação e Geopolítica do Brasil.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-3-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-3-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-3-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-3-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-3-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Localização, divisão territorial, relevo e geomorfologia capixaba.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-4-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-4-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-4-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-4-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-4-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Clima, vegetação (Mata Atlântica, manguezais, restingas) e recursos hídricos.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-5-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-5-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-5-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-5-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-5-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Economia, indicadores sociais, infraestrutura, transportes e turismo.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-6-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-6-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-6-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-6-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-6-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Questões ambientais locais e sustentabilidade.</td><td class="p-2 text-center"><input type="checkbox" data-id="geo-7-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-7-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-7-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-7-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="geo-7-ex" class="accent-emerald-500"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- 4. HISTÓRIA DO BRASIL E DO ESPÍRITO SANTO -->
+      <details data-subject="his" class="bg-[#1c1e1f] border border-gray-800 rounded-lg overflow-hidden group">
+        <summary class="bg-[#282b2d] p-3 font-bold text-emerald-400 cursor-pointer flex justify-between items-center hover:bg-[#303437]">
+          <span class="flex items-center gap-2">
+            <i data-lucide="landmark" class="w-4 h-4"></i> HISTÓRIA DO BRASIL E DO ESPÍRITO SANTO
+          </span>
+          <div class="flex items-center gap-3">
+            <div class="w-28 sm:w-36 bg-gray-800 h-2 rounded-full overflow-hidden">
+              <div class="progress-bar bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+            <span class="progress-text text-xs text-gray-400 font-normal w-10 text-right">0%</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 group-open:rotate-180 transition-transform"></i>
+          </div>
+        </summary>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-[#141516] text-gray-400 uppercase tracking-wider border-b border-gray-800 text-[11px]">
+                <th class="p-3">Assunto</th>
+                <th class="p-2 text-center">Teoria</th>
+                <th class="p-2 text-center">PDF</th>
+                <th class="p-2 text-center">Vídeo</th>
+                <th class="p-2 text-center">Flashcards</th>
+                <th class="p-2 text-center">Questões</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/60">
+              <tr><td class="p-3 subject-title">História do Brasil: Período Colonial (1500 a 1822) e sociedade escravista.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-1-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-1-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-1-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-1-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-1-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">História do Brasil: Período Imperial (Primeiro Reinado, Regencial e Segundo Reinado).</td><td class="p-2 text-center"><input type="checkbox" data-id="his-2-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-2-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-2-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-2-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-2-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">História do Brasil: República Velha, Era Vargas, Ditadura Militar e governos contemporâneos.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-3-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-3-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-3-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-3-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-3-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Relações Internacionais, Movimentos Sociais e História Econômica/Social do Brasil.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-4-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-4-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-4-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-4-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-4-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Colonização, povoamento indígena, capitanias hereditárias e primeiras vilas.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-5-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-5-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-5-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-5-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-5-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Ciclo do Ouro e Ciclo do Café.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-6-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-6-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-6-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-6-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-6-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Período Imperial, República Velha, Era Vargas e Ditadura Militar no estado.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-7-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-7-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-7-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-7-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-7-ex" class="accent-emerald-500"></td></tr>
+              <tr><td class="p-3 subject-title">Espírito Santo: Desenvolvimento econômico/social, movimentos sociais, política, governança e patrimônio.</td><td class="p-2 text-center"><input type="checkbox" data-id="his-8-t" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-8-pdf" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-8-video" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-8-fc" class="accent-emerald-500"></td><td class="p-2 text-center"><input type="checkbox" data-id="his-8-ex" class="accent-emerald-500"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== MODAL DE REVISÕES ==================== -->
+  <div id="revisionModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-50">
+    <div class="bg-[#212425] border border-gray-800 w-full max-w-2xl rounded-lg shadow-2xl p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-5 h-5 text-teal-400"></i> Quadro Geral de Revisões Programadas
+        </h3>
+        <button onclick="closeRevisionModal()" class="text-gray-400 hover:text-white font-bold text-xl">&times;</button>
+      </div>
+      <div id="modal-revisions-list" class="space-y-3 text-sm max-h-96 overflow-y-auto pr-1">
+        <!-- Preenchido via JS -->
+      </div>
+      <div class="text-right border-t border-gray-800 pt-3">
+        <button onclick="closeRevisionModal()" class="bg-gray-800 hover:bg-gray-700 text-white text-xs px-4 py-2 rounded font-bold">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS / LÓGICA ==================== -->
+  <script>
+    const SUBJECT_NAMES = {
+      lp: 'Língua Portuguesa',
+      rlm: 'Raciocínio Lógico',
+      geo: 'Geografia',
+      his: 'História do Brasil e ES'
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('dailyStudyDate');
+      dateInput.value = new Date().toISOString().split('T')[0];
+
+      dateInput.addEventListener('change', () => {
+        renderAutoDailyStudies();
+        renderRevisions();
+      });
+
+      document.querySelectorAll('.rev-interval-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          recalculateAllRevisions();
+        });
+      });
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      initStorageAndStats();
+      renderAutoDailyStudies();
+      renderRevisions();
+    });
+
+    function openRevisionModal() {
+      document.getElementById('revisionModal').classList.remove('hidden');
+      document.getElementById('revisionModal').classList.add('flex');
+    }
+
+    function closeRevisionModal() {
+      document.getElementById('revisionModal').classList.add('hidden');
+      document.getElementById('revisionModal').classList.remove('flex');
+    }
+
+    // --- 1. ESTATÍSTICAS E PERSISTÊNCIA DOS CHECKBOXES ---
+    function initStorageAndStats() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-id]');
+
+      checkboxes.forEach(cb => {
+        const savedState = localStorage.getItem(cb.dataset.id);
+        if (savedState === 'true') {
+          cb.checked = true;
+        }
+
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.id;
+          localStorage.setItem(id, e.target.checked);
+
+          if (id.endsWith('-t')) {
+            handleTheoryToggle(id, e.target.checked);
+          }
+
+          calculateStats();
+          renderAutoDailyStudies();
+          renderRevisions();
+        });
+      });
+
+      calculateStats();
+    }
+
+    function calculateStats() {
+      const allCheckboxes = document.querySelectorAll('input[type="checkbox"][data-id]');
+      const totalAll = allCheckboxes.length;
+      let checkedAll = 0;
+      allCheckboxes.forEach(cb => { if (cb.checked) checkedAll++; });
+
+      const overallPercent = totalAll > 0 ? Math.round((checkedAll / totalAll) * 100) : 0;
+      document.getElementById('overall-percent').innerText = `${overallPercent}%`;
+      document.getElementById('overall-count').innerText = `${checkedAll} de ${totalAll} itens`;
+
+      const theoryCheckboxes = document.querySelectorAll('input[data-id$="-t"]');
+      let theoryChecked = 0;
+      theoryCheckboxes.forEach(cb => { if (cb.checked) theoryChecked++; });
+      const theoryPercent = theoryCheckboxes.length > 0 ? Math.round((theoryChecked / theoryCheckboxes.length) * 100) : 0;
+      document.getElementById('theory-percent').innerText = `${theoryPercent}%`;
+      document.getElementById('theory-count').innerText = `${theoryChecked} de ${theoryCheckboxes.length} tópicos`;
+
+      const exCheckboxes = document.querySelectorAll('input[data-id$="-ex"]');
+      let exChecked = 0;
+      exCheckboxes.forEach(cb => { if (cb.checked) exChecked++; });
+      const exPercent = exCheckboxes.length > 0 ? Math.round((exChecked / exCheckboxes.length) * 100) : 0;
+      document.getElementById('exercises-percent').innerText = `${exPercent}%`;
+      document.getElementById('exercises-count').innerText = `${exChecked} de ${exCheckboxes.length} tópicos`;
+
+      const subjects = document.querySelectorAll('details[data-subject]');
+      subjects.forEach(subject => {
+        const cbs = subject.querySelectorAll('input[type="checkbox"]');
+        let count = 0;
+        cbs.forEach(cb => { if (cb.checked) count++; });
+        const pct = cbs.length > 0 ? Math.round((count / cbs.length) * 100) : 0;
+
+        const bar = subject.querySelector('.progress-bar');
+        const txt = subject.querySelector('.progress-text');
+        if (bar) bar.style.width = `${pct}%`;
+        if (txt) txt.innerText = `${pct}%`;
+      });
+    }
+
+    // --- 2. GERADOR AUTOMÁTICO DE ESTUDOS DO DIA ---
+    function renderAutoDailyStudies() {
+      const container = document.getElementById('auto-study-list');
+      container.innerHTML = '';
+
+      const pendingTheoryCBs = Array.from(document.querySelectorAll('input[data-id$="-t"]')).filter(cb => !cb.checked);
+
+      if (pendingTheoryCBs.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-emerald-400 font-medium text-sm">
+            🎉 Parabéns! Toda a teoria do edital foi concluída!
+          </div>`;
+        return;
+      }
+
+      const selectedTasks = pendingTheoryCBs.slice(0, 2);
+
+      selectedTasks.forEach((cb, index) => {
+        const row = cb.closest('tr');
+        const title = row.querySelector('.subject-title')?.innerText || 'Assunto de Estudo';
+        const subjectKey = cb.dataset.id.split('-')[0];
+        const subjectName = SUBJECT_NAMES[subjectKey] || 'Disciplina';
+
+        container.innerHTML += `
+          <div class="bg-[#1c1e1f] border border-gray-800 rounded-lg p-3.5 flex justify-between items-center">
+            <div>
+              <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Sessão ${index + 1} — Recomendada</span>
+              <h4 class="font-bold text-white text-sm mt-0.5">${subjectName}</h4>
+              <p class="text-xs text-gray-400 mt-0.5">${title}</p>
+            </div>
+            <button onclick="markTheoryDone('${cb.dataset.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded shrink-0 transition">
+              Concluir
+            </button>
+          </div>`;
+      });
+    }
+
+    function markTheoryDone(dataId) {
+      const cb = document.querySelector(`input[data-id="${dataId}"]`);
+      if (cb) {
+        cb.checked = true;
+        localStorage.setItem(dataId, 'true');
+        handleTheoryToggle(dataId, true);
+        calculateStats();
+        renderAutoDailyStudies();
+        renderRevisions();
+      }
+    }
+
+    // --- 3. AUTOMAÇÃO DE REVISÕES MULTI-INTERVALOS ---
+    function getSelectedIntervals() {
+      const checkboxes = document.querySelectorAll('.rev-interval-cb:checked');
+      return Array.from(checkboxes).map(cb => parseInt(cb.value));
+    }
+
+    function handleTheoryToggle(theoryId, isChecked) {
+      const baseId = theoryId.replace('-t', '');
+      const today = new Date();
+
+      if (isChecked) {
+        const activeIntervals = getSelectedIntervals();
+        const schedule = {};
+
+        activeIntervals.forEach(days => {
+          const targetDate = new Date(today);
+          targetDate.setDate(today.getDate() + days);
+          schedule[`r_${days}`] = targetDate.toISOString().split('T')[0];
+        });
+
+        localStorage.setItem(`rev-${baseId}`, JSON.stringify({ baseId, schedule }));
+      } else {
+        localStorage.removeItem(`rev-${baseId}`);
+      }
+    }
+
+    function recalculateAllRevisions() {
+      const theoryCheckboxes = document.querySelectorAll('input[data-id$="-t"]:checked');
+      theoryCheckboxes.forEach(cb => {
+        handleTheoryToggle(cb.dataset.id, true);
+      });
+      renderRevisions();
+    }
+
+    function renderRevisions() {
+      const selectedDate = document.getElementById('dailyStudyDate').value;
+      const todayContainer = document.getElementById('today-revisions-list');
+      const modalContainer = document.getElementById('modal-revisions-list');
+
+      todayContainer.innerHTML = '';
+      modalContainer.innerHTML = '';
+
+      let dayCount = 0;
+      let totalCount = 0;
+
+      const theoryCheckboxes = document.querySelectorAll('input[data-id$="-t"]');
+
+      theoryCheckboxes.forEach(cb => {
+        const theoryId = cb.dataset.id;
+        const baseId = theoryId.replace('-t', '');
+        const savedRev = localStorage.getItem(`rev-${baseId}`);
+
+        if (savedRev && cb.checked) {
+          const revData = JSON.parse(savedRev);
+          const row = cb.closest('tr');
+          const title = row.querySelector('.subject-title')?.innerText || 'Tópico de Estudo';
+          const subjectKey = baseId.split('-')[0];
+          const subjectName = SUBJECT_NAMES[subjectKey] || 'Matéria';
+
+          if (revData.schedule) {
+            Object.keys(revData.schedule).forEach(key => {
+              const days = key.replace('r_', '');
+              const targetDate = revData.schedule[key];
+              const revisionKey = `${baseId}-r${days}`;
+              const isDone = localStorage.getItem(revisionKey) === 'true';
+
+              if (!isDone) {
+                totalCount++;
+                const isSelectedDayOrPast = targetDate <= selectedDate;
+                if (isSelectedDayOrPast) dayCount++;
+
+                const cardHtml = createRevisionCard(title, subjectName, `${days}d`, targetDate, revisionKey, isSelectedDayOrPast);
+                modalContainer.innerHTML += cardHtml;
+                if (isSelectedDayOrPast) todayContainer.innerHTML += cardHtml;
+              }
+            });
+          }
+        }
+      });
+
+      if (dayCount === 0) {
+        todayContainer.innerHTML = `
+          <div class="text-center py-8 text-gray-500 text-sm">
+            Nenhuma revisão pendente para a data selecionada.
+          </div>`;
+      }
+
+      if (totalCount === 0) {
+        modalContainer.innerHTML = `
+          <div class="text-center py-8 text-gray-500 text-sm">
+            Nenhuma revisão pendente no quadro.
+          </div>`;
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function createRevisionCard(title, subject, type, date, revisionKey, isUrgent) {
+      const dateFormatted = date.split('-').reverse().slice(0, 2).join('/');
+      const badgeColor = isUrgent ? 'text-amber-400 font-bold' : 'text-teal-400';
+
+      return `
+        <div class="bg-[#1c1e1f] p-3 rounded border border-gray-800 flex justify-between items-center gap-2">
+          <div class="overflow-hidden">
+            <p class="font-bold text-white text-xs truncate">${subject} — <span class="font-normal text-gray-300">${title}</span></p>
+            <span class="text-[11px] ${badgeColor}">Revisão ${type} • Vencimento: ${dateFormatted}</span>
+          </div>
+          <button onclick="completeRevision('${revisionKey}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded shrink-0 transition">
+            Concluir
+          </button>
+        </div>`;
+    }
+
+    function completeRevision(revisionKey) {
+      localStorage.setItem(revisionKey, 'true');
+      calculateStats();
+      renderRevisions();
+    }
+  </script>
+</body>
+</html>
